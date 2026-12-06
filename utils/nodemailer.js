@@ -17,9 +17,7 @@ const emailSender = async (email,userOtp) => {
       from: `"Sagor Enterprices" <${process.env.SMTP_USER}>`, // sender address
       to:email, // list of recipients
       subject: "Hello Mr", // subject line
-      html: `<b>Registration Successful</b>
-      ${userOtp}
-      `, // HTML body
+      html: `<b>Registration Successful ${userOtp}</b>`, // HTML body
     });
     // Preview URL is only available when using an Ethereal test account
     console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));

@@ -4,6 +4,7 @@ const cors = require("cors");
 const dbConnect = require("./config/db");
 const { register } = require("./controllers/regitsterController");
 const loginConteroller = require('./controllers/loginController');
+const userOtp = require("./controllers/userVerify");
 
 const app = express();
 
@@ -15,9 +16,14 @@ app.use(cors());
 
 app.post("/registration", register);
 
+// verify =====
+
+app.post('/otp-verify',userOtp);
+
 //login Api=====
 
 app.post('/login',loginConteroller);
+
 
 //database connected
 dbConnect();
