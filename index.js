@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const dbConnect = require("./config/db");
 const { register } = require("./controllers/regitsterController");
+const loginConteroller = require('./controllers/loginController');
 
 const app = express();
 
@@ -13,6 +14,10 @@ app.use(cors());
 //register Api
 
 app.post("/registration", register);
+
+//login Api=====
+
+app.post('/login',loginConteroller);
 
 //database connected
 dbConnect();
