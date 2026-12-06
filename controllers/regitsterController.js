@@ -2,6 +2,7 @@ const UserApi = require("../models/userModels");
 const emailPatterns = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const bcrypt = require("bcrypt");
 const emailSender = require("../utils/nodemailer");
+const otp = require('../utils/otp');
 
 const register = async (req, res) => {
   let { fullName, email, password, confirmPassword, terms } = req.body;
@@ -41,6 +42,9 @@ const register = async (req, res) => {
 
   // hashed password
   const hashedPassword = bcrypt.hashSync(password, 10);
+   
+    // otp create ======
+  const userOtp = otp()
 
   // user  create
   const data = await UserApi.create({
@@ -48,7 +52,11 @@ const register = async (req, res) => {
     email,
     password: hashedPassword,
     terms,
+    otp : userOtp,
+
   });
+  // email send================
+  await emailSender(email,userOtp);
 
   res.status(201).json({
     success: true,
@@ -59,9 +67,10 @@ const register = async (req, res) => {
       email: data.email,
     },
   });
+   
+  
+   
 
-  // email send
-  await emailSender(email);
 };
 
 module.exports = { register };

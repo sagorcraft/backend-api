@@ -25,6 +25,15 @@ const userSchema = new Schema(
       default: false,
       required: true,
     },
+    otp:{
+      type : String,
+      required : true,
+    },
+    isVerify:{
+      type : Boolean,
+      required: true,
+      default : false,
+    },
   },
   {
     timeseries: true,

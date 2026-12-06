@@ -11,20 +11,21 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const emailSender = async (email, fullName, token, otp) => {
+const emailSender = async (email,userOtp) => {
   try {
     const info = await transporter.sendMail({
-      from: `"Sagor Enterprices" ${process.env.SMTP_USER}`, // sender address
-      to: email, // list of recipients
+      from: `"Sagor Enterprices" <${process.env.SMTP_USER}>`, // sender address
+      to:email, // list of recipients
       subject: "Hello Mr", // subject line
-      html: "<b>Registration Successful</b>", // HTML body
+      html: `<b>Registration Successful</b>
+      ${userOtp}
+      `, // HTML body
     });
-
-    console.log("Message sent: %s", info.messageId);
     // Preview URL is only available when using an Ethereal test account
     console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
   } catch (err) {
-    console.error("Error while sending mail:", err);
+     console.log("Email Error:", err.message);
+    throw err;
   }
 };
 
