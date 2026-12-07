@@ -44,7 +44,9 @@ const register = async (req, res) => {
   const hashedPassword = bcrypt.hashSync(password, 10);
    
     // otp create ======
-  const userOtp = otp()
+  const userOtp = otp();
+
+  const hashOtp = bcrypt.hashSync(userOtp,10);
 
   // user  create
   const data = await UserApi.create({
@@ -52,7 +54,7 @@ const register = async (req, res) => {
     email,
     password: hashedPassword,
     terms,
-    otp : userOtp,
+    otp : hashOtp,
 
   });
   // email send================
