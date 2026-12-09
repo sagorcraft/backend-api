@@ -1,7 +1,7 @@
 const UserApi = require('../models/userModels');
 const bcrypt = require('bcrypt');
 
-const loginConteroller = async (req,res)=>{
+const loginController = async (req,res)=>{
 
     let {email,password} = req.body;
 
@@ -28,9 +28,8 @@ const loginConteroller = async (req,res)=>{
             message : 'User Not Found! Please Register First',
         });
     };
-    // password match =======
-   
 
+    // password match =======
     let isMatch = bcrypt.compareSync(password, userExist.password);
 
     if(!isMatch){
@@ -50,4 +49,4 @@ const loginConteroller = async (req,res)=>{
     });
 };
 
-module.exports = loginConteroller;
+module.exports = loginController;
