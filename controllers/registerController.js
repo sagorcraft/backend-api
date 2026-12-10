@@ -2,19 +2,20 @@ const UserApi = require("../models/userModels");
 const emailPatterns = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const bcrypt = require("bcrypt");
 const emailSender = require("../utils/nodemailer");
-const otp = require('../utils/otp');
+const otp = require("../utils/otp");
 
 const register = async (req, res) => {
   let { fullName, email, password, confirmPassword, terms } = req.body;
 
-  // all filed check
+  // Step 1: Check all fields
   if (!fullName || !email || !password || !confirmPassword || !terms) {
     return res.status(400).json({
       success: false,
       message: "Please Fill the all field!",
     });
   }
-  //email patterns check
+
+  // Step 2: Validate email
   if (!emailPatterns.test(email)) {
     return res.status(400).json({
       success: false,
@@ -22,17 +23,17 @@ const register = async (req, res) => {
     });
   }
 
-  // user existing check
+  // Step 3: Check existing user
   const isExisting = await UserApi.findOne({ email });
 
   if (isExisting) {
     return res.status(409).json({
       success: false,
-      message: "User allready exists!",
+      message: "User already exists!",
     });
   }
 
-  //confirmPassword check
+  // Step 4: Confirm password
   if (password !== confirmPassword) {
     return res.status(400).json({
       success: false,
@@ -40,37 +41,34 @@ const register = async (req, res) => {
     });
   }
 
-  // hashed password
+  // Step 5: Hash password
   const hashedPassword = bcrypt.hashSync(password, 10);
-   
-    // otp create ======
-  const userOtp = otp()
 
-  // user  create
+  // Step 6: Generate OTP
+  const userOtp = otp();
+
+  // Step 7: Create user
   const data = await UserApi.create({
     fullName,
     email,
     password: hashedPassword,
     terms,
-    otp : userOtp,
-
+    otp: userOtp,
   });
-  // email send================
-  await emailSender(email,userOtp);
 
-  res.status(201).json({
+  // Step 8: Send OTP email
+  await emailSender(email, "otp", userOtp);
+
+  // Step 9: Send response
+  return res.status(201).json({
     success: true,
-    message: "Registration Successful",
+    message: "Registration Successful. Please verify your email.",
     data: {
       userId: data._id,
       fullName: data.fullName,
       email: data.email,
     },
   });
-   
-  
-   
-
 };
 
 module.exports = { register };

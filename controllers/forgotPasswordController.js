@@ -1,34 +1,37 @@
 const UserApi = require("../models/userModels");
 const emailSender = require("../utils/nodemailer");
-var jwt = require("jsonwebtoken");
+const jwt = require("jsonwebtoken");
 
 const forgotPasswordController = async (req, res) => {
+  // Step 1: Get email from params
   let { email } = req.params;
 
-  let isExistingUser = await UserApi.findOne({ email: email });
+  // Step 2: Find existing user
+  let isExistingUser = await UserApi.findOne({ email });
 
   if (!isExistingUser) {
-    return res.status(400).json({
+    return res.status(404).json({
       success: false,
       message: "User Not Found!",
     });
   }
 
-  //Token generator
+  // Step 3: Generate reset token
   let token = jwt.sign(
     {
-      email: email,
+      email: isExistingUser.email,
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: "1d",
+      expiresIn: "15m",
     },
   );
 
-  // email send================
-  await emailSender(email,token);
+  // Step 4: Send password reset email
+  await emailSender(isExistingUser.email, "reset", token);
 
-  res.status(200).json({
+  // Step 5: Send response
+  return res.status(200).json({
     success: true,
     message: "Please check your email",
   });

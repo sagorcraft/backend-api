@@ -29,11 +29,13 @@ app.post("/forgot/password/:email", forgotPasswordController);
 // reset password Api
 app.post("/reset/password/:token", resetPasswordController);
 
-//database connected
-dbConnect();
+// Connect database before starting server
+const startServer = async () => {
+  await dbConnect();
 
-//server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log("Server running");
-});
+  app.listen(5000, () => {
+    console.log("Server Running on Port 5000");
+  });
+};
+
+startServer();
