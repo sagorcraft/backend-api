@@ -3,10 +3,10 @@ const Category = require("../models/categoryModel");
 const categoryController = async (req, res) => {
   let { catName, color, description, owner } = req.body;
 
-  if (!catName) {
+  if (!catName || !owner) {
     return res.status(400).json({
       success: false,
-      message: "Please fill the category Name",
+      message: "Please fill the category Name and owner",
     });
   }
 
