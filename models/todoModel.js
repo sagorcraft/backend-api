@@ -36,16 +36,17 @@ const todoSchema = new Schema(
       enum: ["pending", "in progress", "completed"],
       default: "pending",
     },
-    category : {
-        type : Schema.Types.ObjectId,
-        ref : "Category",
-        required : true
+    category: {
+      type: Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
     },
-    owner : {
-        type : Schema.Types.ObjectId,
-        ref : "UserApi",
-        required : true 
-    }
+    owner: {
+      type: Schema.Types.ObjectId,
+      ref: "UserApi",
+      required: true,
+    },
+    image: String,
   },
   {
     timestamps: true,

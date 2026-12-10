@@ -28,6 +28,7 @@ const todoCreateController = async (req, res) => {
     status,
     category,
     owner,
+    image: req.file.path,
   });
 
   return res.status(201).json({

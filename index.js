@@ -11,11 +11,25 @@ const todoCreateController = require("./controllers/todoCreateController");
 const adminMiddleware = require("./middleware/adminMiddleware");
 const categoryController = require("./controllers/categoryController");
 
+const multer = require("multer");
+
 const app = express();
+
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, "./uploads");
+  },
+  filename: function (req, file, cb) {
+    cb(null, Date.now() + "-" + file.originalname);
+  },
+});
+
+const upload = multer({ storage: storage });
 
 //middleware
 app.use(express.json());
 app.use(cors());
+app.use("/uploads", express.static("uploads"));
 
 //registration route
 app.post("/registration", register);
@@ -33,7 +47,12 @@ app.post("/forgot/password/:email", forgotPasswordController);
 app.post("/reset/password/:token", resetPasswordController);
 
 //  create todo route
-app.post("/create/todo", adminMiddleware, todoCreateController);
+app.post(
+  "/create/todo",
+  adminMiddleware,
+  upload.single("photo"),
+  todoCreateController,
+);
 app.post("/create/category", adminMiddleware, categoryController);
 
 // Connect database before starting server
