@@ -9,6 +9,7 @@ const forgotPasswordController = require("./controllers/forgotPasswordController
 const resetPasswordController = require("./controllers/resetPasswordController");
 const todoCreateController = require("./controllers/todoCreateController");
 const adminMiddleware = require("./middleware/adminMiddleware");
+const categoryController = require("./controllers/categoryController");
 
 const app = express();
 
@@ -32,7 +33,8 @@ app.post("/forgot/password/:email", forgotPasswordController);
 app.post("/reset/password/:token", resetPasswordController);
 
 //  create todo route
-app.post('/create/todo', adminMiddleware, todoCreateController)
+app.post("/create/todo", adminMiddleware, todoCreateController);
+app.post("/create/category", adminMiddleware, categoryController);
 
 // Connect database before starting server
 const startServer = async () => {

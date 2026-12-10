@@ -1,12 +1,21 @@
 const Todo = require("../models/todoModel");
 
 const todoCreateController = async (req, res) => {
-  let { title, description, priority, date, checklist, status } = req.body;
+  let {
+    title,
+    description,
+    priority,
+    date,
+    checklist,
+    status,
+    category,
+    owner,
+  } = req.body;
 
-  if (!title) {
+  if (!title || !category || !owner) {
     return res.status(400).json({
       success: false,
-      message: "Title is required",
+      message: "Title, category, and owner are required",
     });
   }
 
@@ -17,6 +26,8 @@ const todoCreateController = async (req, res) => {
     date,
     checklist,
     status,
+    category,
+    owner,
   });
 
   return res.status(201).json({
