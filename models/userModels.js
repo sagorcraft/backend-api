@@ -34,6 +34,11 @@ const userSchema = new Schema(
       required: true,
       default: false,
     },
+    role: {
+      type: String,
+      enum: ["admin", "viewer", "editor"],
+      default: "viewer",
+    },
   },
   {
     timeseries: true,

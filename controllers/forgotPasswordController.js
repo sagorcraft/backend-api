@@ -3,10 +3,10 @@ const emailSender = require("../utils/nodemailer");
 const jwt = require("jsonwebtoken");
 
 const forgotPasswordController = async (req, res) => {
-  // Step 1: Get email from params
+  // Get email from params
   let { email } = req.params;
 
-  // Step 2: Find existing user
+  // Find existing user
   let isExistingUser = await UserApi.findOne({ email });
 
   if (!isExistingUser) {
@@ -16,7 +16,7 @@ const forgotPasswordController = async (req, res) => {
     });
   }
 
-  // Step 3: Generate reset token
+  // Generate reset token
   let token = jwt.sign(
     {
       email: isExistingUser.email,
@@ -27,10 +27,10 @@ const forgotPasswordController = async (req, res) => {
     },
   );
 
-  // Step 4: Send password reset email
+  // Send password reset email
   await emailSender(isExistingUser.email, "reset", token);
 
-  // Step 5: Send response
+  // Send response
   return res.status(200).json({
     success: true,
     message: "Please check your email",

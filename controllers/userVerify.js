@@ -2,9 +2,10 @@ const UserApi = require("../models/userModels");
 const emailSender = require("../utils/nodemailer");
 
 const userOtp = async (req, res) => {
+  // Get data from req.body
   let { otp } = req.body;
 
-  // Step 1: Check OTP
+  // Check OTP
   if (!otp) {
     return res.status(400).json({
       success: false,
@@ -12,10 +13,10 @@ const userOtp = async (req, res) => {
     });
   }
 
-  // Step 2: Find user with OTP
+  // Find user with OTP
   let validOtp = await UserApi.findOne({ otp: otp });
 
-  // Step 3: Check valid OTP
+  // Check valid OTP
   if (!validOtp) {
     return res.status(400).json({
       success: false,
@@ -23,19 +24,19 @@ const userOtp = async (req, res) => {
     });
   }
 
-  // Step 4: Verify user
+  // Verify user
   await UserApi.findByIdAndUpdate(validOtp._id, {
     otp: "",
     isVerify: true,
   });
 
-  // Step 5: Send registration successful email
+  // Send registration successful email
   await emailSender(validOtp.email, "register");
 
-  // Step 6: Send response
+  // Send response
   return res.status(200).json({
     success: true,
-    message: "Verification Successful",
+    message: "Account verified successfully. Please login.",
   });
 };
 

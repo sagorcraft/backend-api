@@ -5,9 +5,10 @@ const emailSender = require("../utils/nodemailer");
 const otp = require("../utils/otp");
 
 const register = async (req, res) => {
-  let { fullName, email, password, confirmPassword, terms } = req.body;
+  // Get data from req.body
+  let { fullName, email, password, confirmPassword, terms, role } = req.body;
 
-  // Step 1: Check all fields
+  // Check all fields
   if (!fullName || !email || !password || !confirmPassword || !terms) {
     return res.status(400).json({
       success: false,
@@ -15,7 +16,7 @@ const register = async (req, res) => {
     });
   }
 
-  // Step 2: Validate email
+  // Validate email
   if (!emailPatterns.test(email)) {
     return res.status(400).json({
       success: false,
@@ -23,7 +24,7 @@ const register = async (req, res) => {
     });
   }
 
-  // Step 3: Check existing user
+  // Check existing user
   const isExisting = await UserApi.findOne({ email });
 
   if (isExisting) {
@@ -33,7 +34,7 @@ const register = async (req, res) => {
     });
   }
 
-  // Step 4: Confirm password
+  // Confirm password
   if (password !== confirmPassword) {
     return res.status(400).json({
       success: false,
@@ -41,33 +42,29 @@ const register = async (req, res) => {
     });
   }
 
-  // Step 5: Hash password
+  // Hash password
   const hashedPassword = bcrypt.hashSync(password, 10);
 
-  // Step 6: Generate OTP
+  // Generate OTP
   const userOtp = otp();
 
-  // Step 7: Create user
+  // Create user
   const data = await UserApi.create({
     fullName,
     email,
     password: hashedPassword,
     terms,
     otp: userOtp,
+    role,
   });
 
-  // Step 8: Send OTP email
+  // Send OTP email
   await emailSender(email, "otp", userOtp);
 
-  // Step 9: Send response
+  // Send response
   return res.status(201).json({
     success: true,
-    message: "Registration Successful. Please verify your email.",
-    data: {
-      userId: data._id,
-      fullName: data.fullName,
-      email: data.email,
-    },
+    message: "Please Check your email.",
   });
 };
 

@@ -7,6 +7,8 @@ const loginController = require("./controllers/loginController");
 const userOtp = require("./controllers/userVerify");
 const forgotPasswordController = require("./controllers/forgotPasswordController");
 const resetPasswordController = require("./controllers/resetPasswordController");
+const todoCreateController = require("./controllers/todoCreateController");
+const adminMiddleware = require("./middleware/adminMiddleware");
 
 const app = express();
 
@@ -14,20 +16,23 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-//register Api
+//registration route
 app.post("/registration", register);
 
-// verify =====
+// verify route
 app.post("/otp-verify", userOtp);
 
-//login Api=====
+//login route
 app.post("/login", loginController);
 
-// forgot password Api
+// forgot route
 app.post("/forgot/password/:email", forgotPasswordController);
 
-// reset password Api
+// reset password route
 app.post("/reset/password/:token", resetPasswordController);
+
+//  create todo route
+app.post('/create/todo', adminMiddleware, todoCreateController)
 
 // Connect database before starting server
 const startServer = async () => {

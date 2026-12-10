@@ -3,6 +3,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const loginController = async (req, res) => {
+  // Get data from req.body
   let { email, password } = req.body;
 
   //  Check email
@@ -50,14 +51,17 @@ const loginController = async (req, res) => {
   }
 
   // Generate JWT token
-  let token = jwt.sign(
+  let accessToken = jwt.sign(
     {
       id: userExist._id,
+      fullName: userExist.fullName,
       email: userExist.email,
+      verify: userExist.isVerify,
+      role: userExist.role,
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: "1d",
+      expiresIn: "10d",
     },
   );
 
@@ -65,7 +69,7 @@ const loginController = async (req, res) => {
   return res.status(200).json({
     success: true,
     message: "Login successful",
-    token,
+    accessToken,
   });
 };
 
