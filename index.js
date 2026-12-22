@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const multer = require("multer");
 const dbConnect = require("./config/db");
 const { register } = require("./controllers/registerController");
 const loginController = require("./controllers/loginController");
@@ -10,11 +11,10 @@ const resetPasswordController = require("./controllers/resetPasswordController")
 const todoCreateController = require("./controllers/todoCreateController");
 const adminMiddleware = require("./middleware/adminMiddleware");
 const categoryController = require("./controllers/categoryController");
-
-const multer = require("multer");
 const getAllTodoController = require("./controllers/getAllTodoController");
 const deleteTodoController = require("./controllers/deleteTodoController");
 const updateTodoController = require("./controllers/updateTodoController");
+const getTodoByPriorityController = require("./controllers/getTodoByPriorityController");
 
 const app = express();
 
@@ -49,6 +49,9 @@ app.post("/forgot/password/:email", forgotPasswordController);
 // reset password route
 app.post("/reset/password/:token", resetPasswordController);
 
+//  create Category route
+app.post("/create/category", adminMiddleware, categoryController);
+
 //  create todo route
 app.post(
   "/create/todo",
@@ -57,11 +60,11 @@ app.post(
   todoCreateController,
 );
 
-//  create Category route
-app.post("/create/category", adminMiddleware, categoryController);
-
 // get all todo route
-app.get("/alltodo", getAllTodoController);
+app.get("/all/todo", getAllTodoController);
+
+// get all priority todo route
+app.get("/all/todo/:priority", getTodoByPriorityController);
 
 // delete todo route 
 app.delete('/delete/todo/:id',deleteTodoController)
