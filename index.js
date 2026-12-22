@@ -13,6 +13,7 @@ const categoryController = require("./controllers/categoryController");
 
 const multer = require("multer");
 const getAllTodoController = require("./controllers/getAllTodoController");
+const deleteTodoController = require("./controllers/deleteTodoController");
 
 const app = express();
 
@@ -61,8 +62,10 @@ app.post("/create/category", adminMiddleware, categoryController);
 // get all todo route
 app.get("/alltodo", getAllTodoController);
 
-// route delete todo
-app.delete('/delete/todo/:id',)
+// delete todo route 
+app.delete('/delete/todo/:id',deleteTodoController)
+
+
 
 // Connect database before starting server
 const startServer = async () => {
