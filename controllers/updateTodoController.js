@@ -2,10 +2,24 @@ const Todo = require("../models/todoModel");
 
 const updateTodoController = async (req, res) => {
   let { id } = req.params;
+  let data = "";
 
-  let data = await Todo.findByIdAndUpdate({ _id: id }, req.body, {
-    new: true,
-  });
+  if (req.file) {
+    data = await Todo.findOneAndUpdate(
+      { _id: id },
+      {
+        ...req.body,
+        image: req.file.path,
+      },
+      {
+        new: true,
+      },
+    );
+  } else {
+    data = await Todo.findOneAndUpdate({ _id: id }, req.body, {
+      new: true,
+    });
+  }
 
   if (!data) {
     return res.status(404).json({

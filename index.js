@@ -70,7 +70,7 @@ app.get("/all/todo/:priority", getTodoByPriorityController);
 app.delete('/delete/todo/:id',deleteTodoController)
 
 // update todo route
-app.post('/update/todo/:id', updateTodoController)
+app.post('/update/todo/:id', upload.single("photo"), updateTodoController)
 
 // Connect database before starting server
 const startServer = async () => {
