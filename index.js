@@ -12,6 +12,7 @@ const adminMiddleware = require("./middleware/adminMiddleware");
 const categoryController = require("./controllers/categoryController");
 
 const multer = require("multer");
+const getAllTodoController = require("./controllers/getAllTodoController");
 
 const app = express();
 
@@ -53,7 +54,15 @@ app.post(
   upload.single("photo"),
   todoCreateController,
 );
+
+//  create Category route
 app.post("/create/category", adminMiddleware, categoryController);
+
+// get all todo route
+app.get("/alltodo", getAllTodoController);
+
+// route delete todo
+app.delete('/delete/todo/:id',)
 
 // Connect database before starting server
 const startServer = async () => {
