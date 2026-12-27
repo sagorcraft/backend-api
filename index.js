@@ -15,6 +15,7 @@ const getAllTodoController = require("./controllers/getAllTodoController");
 const deleteTodoController = require("./controllers/deleteTodoController");
 const updateTodoController = require("./controllers/updateTodoController");
 const getTodoByPriorityController = require("./controllers/getTodoByPriorityController");
+const searchTodoController = require("./controllers/searchTodoController");
 
 const app = express();
 
@@ -71,6 +72,9 @@ app.delete('/delete/todo/:id',deleteTodoController)
 
 // update todo route
 app.post('/update/todo/:id', upload.single("photo"), updateTodoController)
+
+// search todo route
+app.get('/searchtodo', searchTodoController)
 
 // Connect database before starting server
 const startServer = async () => {
