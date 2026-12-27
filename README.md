@@ -14,7 +14,7 @@ A complete and scalable RESTful Backend API for managing daily tasks (Todos), bu
 * **Framework:** Express.js
 * **Database:** MongoDB & Mongoose
 * **Authentication:** JWT & OTP Verification
-* **File Handling:** Multer / Cloudinary *(আপনি যেটি ব্যবহার করেছেন সেটি রাখুন)*
+* **File Handling:** Multer
 
 ## ⚙️ Installation & Setup
 
@@ -36,3 +36,4 @@ A complete and scalable RESTful Backend API for managing daily tasks (Todos), bu
 4. **Run the server:**
    ```bash
    npm run dev
+   ```
