@@ -20,7 +20,7 @@ A complete and scalable RESTful Backend API for managing daily tasks (Todos), bu
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com](https://github.com/sagorcraft/backend-api.git)
+   git clone https://github.com/sagorcraft/backend-api.git
    ```
 2. **Install dependencies:**
    ```bash
