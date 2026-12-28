@@ -21,7 +21,8 @@
     "mongoose": "^9.13.2",
     "multer": "^2.5.0",
     "nodemailer": "^10.6.3",
-    "otp-generator": "^4.0.1"
+    "otp-generator": "^4.0.1",
+    "read-excel-file": "^9.3.32"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

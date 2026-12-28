@@ -9,6 +9,7 @@ const deleteTodoController = require("../controllers/deleteTodoController");
 const updateTodoController = require("../controllers/updateTodoController");
 const getTodoByPriorityController = require("../controllers/getTodoByPriorityController");
 const searchTodoController = require("../controllers/searchTodoController");
+const bulkUploadController = require("../controllers/bulkUploadController");
 
 router.post(
   "/create/todo",
@@ -21,5 +22,6 @@ router.get("/all/todo/:priority", getTodoByPriorityController);
 router.delete("/delete/todo/:id", deleteTodoController);
 router.post("/update/todo/:id", upload.single("photo"), updateTodoController);
 router.get("/searchtodo", searchTodoController);
+router.post("/bulk/upload", upload.single("file"), bulkUploadController)
 
 module.exports = router;
