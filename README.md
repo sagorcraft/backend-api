@@ -4,7 +4,7 @@ A complete, secure, and scalable RESTful Backend API built with **Node.js**, **E
 
 ---
 
-## 🚀 Features
+## Features
 
 - **User Authentication & Security:**
   - User registration with password hashing (`bcrypt`).
@@ -21,7 +21,7 @@ A complete, secure, and scalable RESTful Backend API built with **Node.js**, **E
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Runtime:** Node.js
 - **Framework:** Express.js (v5)
@@ -32,7 +32,7 @@ A complete, secure, and scalable RESTful Backend API built with **Node.js**, **E
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 ├── config/
@@ -73,7 +73,7 @@ A complete, secure, and scalable RESTful Backend API built with **Node.js**, **E
 
 ---
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 1. **Clone the repository:**
 
@@ -111,7 +111,7 @@ A complete, secure, and scalable RESTful Backend API built with **Node.js**, **E
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Authentication Routes
 
@@ -142,6 +142,6 @@ A complete, secure, and scalable RESTful Backend API built with **Node.js**, **E
 
 ---
 
-## 👤 Author
+## Author
 
 **Sagor**
