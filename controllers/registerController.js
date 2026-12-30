@@ -3,6 +3,7 @@ const emailPatterns = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const bcrypt = require("bcrypt");
 const emailSender = require("../utils/nodemailer");
 const otp = require("../utils/otp");
+const jwt = require("jsonwebtoken");
 
 const register = async (req, res) => {
   // Get data from req.body
@@ -61,10 +62,23 @@ const register = async (req, res) => {
   // Send OTP email
   await emailSender(email, "otp", userOtp);
 
+  const token = jwt.sign(
+    {
+      id: data.id,
+      email: data.email,
+      role: data.role,
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "1d",
+    },
+  );
+
   // Send response
   return res.status(201).json({
     success: true,
     message: "Please Check your email.",
+    token: token,
   });
 };
 

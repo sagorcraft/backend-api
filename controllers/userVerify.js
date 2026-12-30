@@ -1,43 +1,50 @@
+const jwt = require("jsonwebtoken");
 const UserApi = require("../models/userModels");
 const emailSender = require("../utils/nodemailer");
 
 const userOtp = async (req, res) => {
-  // Get data from req.body
-  let { otp } = req.body;
+  try {
+    let { otp } = req.body;
+    let token = req.headers.authorization;
 
-  // Check OTP
-  if (!otp) {
+    if (!otp || !token) {
+      return res.status(400).json({
+        success: false,
+        message: "OTP and Token are required",
+      });
+    }
+
+    let decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    let validOtp = await UserApi.findOne({
+      _id: decoded.id,
+      otp: otp,
+    });
+
+    if (!validOtp) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid OTP",
+      });
+    }
+
+    await UserApi.findByIdAndUpdate(validOtp._id, {
+      otp: "",
+      isVerify: true,
+    });
+
+    await emailSender(validOtp.email, "register");
+
+    return res.status(200).json({
+      success: true,
+      message: "Account verified successfully. Please login.",
+    });
+  } catch (error) {
     return res.status(400).json({
       success: false,
-      message: "Please Enter Your OTP",
+      message: "Invalid or expired token",
     });
   }
-
-  // Find user with OTP
-  let validOtp = await UserApi.findOne({ otp: otp });
-
-  // Check valid OTP
-  if (!validOtp) {
-    return res.status(400).json({
-      success: false,
-      message: "Invalid OTP",
-    });
-  }
-
-  // Verify user
-  await UserApi.findByIdAndUpdate(validOtp._id, {
-    otp: "",
-    isVerify: true,
-  });
-
-  // Send registration successful email
-  await emailSender(validOtp.email, "register");
-
-  // Send response
-  return res.status(200).json({
-    success: true,
-    message: "Account verified successfully. Please login.",
-  });
 };
 
 module.exports = userOtp;
